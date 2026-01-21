@@ -24,13 +24,13 @@ def generate_launch_description():
     
     declare_model_file_cmd = DeclareLaunchArgument(
         'model_file',
-        default_value=os.path.join(interface_dir, "domain", "example.pddl"),
+        default_value=os.path.join(interface_dir, "domain", "dom2.pddl"),
         description='PDDL Model file'
     )
 
     declare_problem_file_cmd = DeclareLaunchArgument(
         'problem_file', 
-        default_value=os.path.join(interface_dir, "domain", "problem.pddl"),
+        default_value=os.path.join(interface_dir, "domain", "prob2.pddl"),
         description='PDDL Problem file')
         
     declare_namespace_cmd = DeclareLaunchArgument(
@@ -67,7 +67,7 @@ def generate_launch_description():
 
     declare_bt_builder_plugin_cmd = DeclareLaunchArgument(
         'bt_builder_plugin',
-        default_value='SimpleBTBuilder',
+        default_value='plansys2/SimpleBTBuilder',
         description='Behavior tree builder plugin.',
     )
 
@@ -82,7 +82,6 @@ def generate_launch_description():
             'params_file': params_file
         }.items())
         
-        
     problem_expert_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('plansys2_problem_expert'),
@@ -94,6 +93,7 @@ def generate_launch_description():
             'namespace': namespace,
             'params_file': params_file
         }.items())
+    
     executor_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('plansys2_executor'),
@@ -118,7 +118,6 @@ def generate_launch_description():
             'params_file': params_file
         }.items())
 
-   
     lifecycle_manager_cmd = Node(
         package='plansys2_lifecycle_manager',
         executable='lifecycle_manager_node',
@@ -127,29 +126,47 @@ def generate_launch_description():
         output='screen',
         parameters=[])
         
-    move_cmd = Node(
+    # Specify the actions
+    navigate_cmd = Node(
         package='plansys_interface',
-        executable='move_action_node',
-        name='move_action_node',
+        executable='navigate_action_node',
+        name='navigate_action_node',
         namespace=namespace,
         output='screen',
         parameters=[])
 
-    charge_cmd = Node(
+    arrange_cmd = Node(
         package='plansys_interface',
-        executable='charge_action_node',
-        name='charge_action_node',
+        executable='arrange_action_node',
+        name='arrange_action_node',
         namespace=namespace,
         output='screen',
         parameters=[])
 
-    ask_charge_cmd = Node(
+    scan_cmd = Node(
         package='plansys_interface',
-        executable='ask_charge_action_node',
-        name='ask_charge_action_node',
+        executable='scan_action_node',
+        name='scan_action_node',
         namespace=namespace,
         output='screen',
-        parameters=[])  
+        parameters=[])
+    
+    servo_cmd = Node(
+        package='plansys_interface',
+        executable='do_servo_action_node',
+        name='servo_action_node',
+        namespace=namespace,
+        output='screen',
+    parameters=[])
+    
+    last_servo_cmd = Node(
+        package='plansys_interface',
+        executable='do_servo_last_action_node',
+        name='last_servo_action_node',
+        namespace=namespace,
+        output='screen',
+    parameters=[])
+
         
     ld = LaunchDescription()
 
@@ -167,8 +184,10 @@ def generate_launch_description():
     ld.add_action(planner_cmd)
     ld.add_action(executor_cmd)
     ld.add_action(lifecycle_manager_cmd)
-    ld.add_action(move_cmd)
-    ld.add_action(charge_cmd)
-    ld.add_action(ask_charge_cmd)
-    
+    ld.add_action(navigate_cmd)
+    ld.add_action(arrange_cmd)
+    ld.add_action(scan_cmd)
+    ld.add_action(servo_cmd)
+    ld.add_action(last_servo_cmd)
+
     return ld

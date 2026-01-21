@@ -17,15 +17,20 @@ find_package(plansys2_executor REQUIRED)
 find_package(rclcpp_action REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(nav2_msgs REQUIRED)
-
+find_package(ex_assignment1_interfaces REQUIRED)
+find_package(yaml-cpp REQUIRED)
+find_package(tf2 REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
 
 add_executable(get_plan src/getplan.cpp)
 add_executable(get_plan_and_execute src/getplan_and_execute.cpp)
-add_executable(move_action_node src/move_action_node.cpp)
-add_executable(ask_charge_action_node src/ask_charge_action_node.cpp)
-add_executable(charge_action_node src/charge_action_node.cpp)
-add_executable(move_action_node_2 src/move_action_node_2.cpp)
-add_executable(move_action_node_3 src/move_action_node_3.cpp)
+
+add_executable(navigate_action_node src/navigate_action_node.cpp)
+add_executable(arrange_action_node src/arrange_action_node.cpp)
+add_executable(scan_action_node src/scan_action_node.cpp)
+add_executable(do_servo_action_node src/do_servo_action_node.cpp)
+add_executable(do_servo_last_action_node src/do_servo_last_action_node.cpp)
+
 
 ament_target_dependencies(get_plan
   rclcpp
@@ -47,43 +52,62 @@ ament_target_dependencies(get_plan_and_execute
   rclcpp_action
 )
 
-ament_target_dependencies(move_action_node
-  rclcpp
-  rclcpp_action
-  plansys2_executor
-  plansys2_msgs
-)
-
-ament_target_dependencies(ask_charge_action_node
-  rclcpp
-  rclcpp_action
-  plansys2_executor
-  plansys2_msgs
-)
-
-ament_target_dependencies(charge_action_node
-  rclcpp
-  rclcpp_action
-  plansys2_executor
-  plansys2_msgs
-)
-
-ament_target_dependencies(move_action_node_2
-  rclcpp
-  rclcpp_action
-  plansys2_executor
-  plansys2_msgs
-  geometry_msgs
-)
-
-ament_target_dependencies(move_action_node_3
+ament_target_dependencies(navigate_action_node
   rclcpp
   rclcpp_action
   plansys2_executor
   plansys2_msgs
   geometry_msgs
   nav2_msgs
+  ex_assignment1_interfaces
+  yaml-cpp
+  tf2
+  tf2_geometry_msgs
 )
+
+ament_target_dependencies(arrange_action_node
+  rclcpp
+  rclcpp_action
+  plansys2_executor
+  plansys2_msgs
+  geometry_msgs
+  nav2_msgs
+  ex_assignment1_interfaces
+  yaml-cpp
+)
+
+ament_target_dependencies(scan_action_node
+  rclcpp
+  rclcpp_action
+  plansys2_executor
+  plansys2_msgs
+  geometry_msgs
+  nav2_msgs
+  ex_assignment1_interfaces
+)
+
+ament_target_dependencies(do_servo_action_node
+  rclcpp
+  rclcpp_action
+  plansys2_executor
+  plansys2_msgs
+  geometry_msgs
+  nav2_msgs
+  ex_assignment1_interfaces
+)
+
+ament_target_dependencies(do_servo_last_action_node
+  rclcpp
+  rclcpp_action
+  plansys2_executor
+  plansys2_msgs
+  geometry_msgs
+  nav2_msgs
+  ex_assignment1_interfaces
+)
+
+target_link_libraries(navigate_action_node  yaml-cpp)
+target_link_libraries(arrange_action_node yaml-cpp)
 
 install(DIRECTORY
   domain
@@ -92,7 +116,13 @@ install(DIRECTORY
 )
 
 install(TARGETS
-  get_plan get_plan_and_execute move_action_node ask_charge_action_node charge_action_node move_action_node_2 move_action_node_3 
+  get_plan 
+  get_plan_and_execute 
+  navigate_action_node
+  arrange_action_node
+  scan_action_node
+  do_servo_action_node
+  do_servo_last_action_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
